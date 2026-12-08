@@ -274,8 +274,26 @@ dialog img {
   max-width: 40ch;
 }
 
-.work-table th[aria-sort="ascending"]::after  { content: " ↑"; }
-.work-table th[aria-sort="descending"]::after { content: " ↓"; }
+.work-table th[aria-sort]::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 0.4em;
+  vertical-align: middle;
+}
+
+.work-table th[aria-sort="ascending"]::after {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 3px solid currentColor;
+}
+
+.work-table th[aria-sort="descending"]::after {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 3px solid currentColor;
+}
 
 .work-table tbody tr:hover td:first-child a {
   background-color: var(--fg);
