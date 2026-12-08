@@ -152,7 +152,7 @@ nav a {
 
 .project-slides {
   overflow: hidden;
-  height: 80vh;
+  height: 55vh;
 }
 
 .project-slides-track {
@@ -165,8 +165,8 @@ nav a {
   flex-shrink: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: left center;
+  object-fit: cover;
+  object-position: center;
   cursor: zoom-in;
 }
 
@@ -210,6 +210,7 @@ dialog {
   max-width: 95vw;
   max-height: 95vh;
   padding: 0;
+  margin: auto;
 }
 
 dialog::backdrop {
