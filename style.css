@@ -91,6 +91,7 @@ nav a {
 .cover-layout {
   flex: 1;
   display: flex;
+  position: relative;
   min-height: 0;
 }
 
@@ -98,11 +99,14 @@ nav a {
   width: 50%;
   padding: 1.5rem 2rem 2rem;
   overflow-y: auto;
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
 }
 
-.cover-right {
-  width: 50%;
-  position: relative;
+#trail-zone {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 
@@ -111,11 +115,13 @@ nav a {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  display: none;
+  opacity: 0;
+  transition: opacity 5s ease;
 }
 
 .trail-img[data-status="active"] {
-  display: block;
+  opacity: 1;
+  transition: opacity 0.1s ease;
 }
 
 /* ── ticker ── */

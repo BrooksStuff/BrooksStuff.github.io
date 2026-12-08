@@ -41,12 +41,12 @@
     last = { x, y };
   }
 
-  zone.addEventListener("mousemove", (e) => {
+  zone.parentElement.addEventListener("mousemove", (e) => {
     const rect = zone.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    if (Math.hypot(x - last.x, y - last.y) > zone.clientWidth / 20) {
+    if (Math.hypot(x - last.x, y - last.y) > zone.clientWidth / 10) {
       const lead = images[globalIndex % images.length];
       const tail = images[(globalIndex - 5) % images.length];
 
