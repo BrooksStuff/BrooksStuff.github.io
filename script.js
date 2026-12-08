@@ -163,5 +163,13 @@
     th.addEventListener("click", () => applySort(i));
   });
 
+  // make entire row clickable
+  tbody.addEventListener("click", (e) => {
+    const row = e.target.closest("tr");
+    if (!row) return;
+    const link = row.querySelector("a");
+    if (link && !e.target.closest("a")) window.location = link.href;
+  });
+
   applySort(1); // init: year descending
 })();

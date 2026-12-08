@@ -295,8 +295,16 @@ dialog img {
   border-top: 5px solid currentColor;
 }
 
-.work-table tbody tr:hover td:first-child a {
+.work-table tbody tr {
+  cursor: pointer;
+}
+
+.work-table tbody tr:hover td {
   background-color: var(--fg);
+  color: var(--bg);
+}
+
+.work-table tbody tr:hover td a {
   color: var(--bg);
 }
 
