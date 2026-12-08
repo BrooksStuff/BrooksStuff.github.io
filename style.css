@@ -154,8 +154,14 @@ nav a {
 }
 
 .project-slides {
-  overflow: hidden;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scrollbar-width: none;
   height: 55vh;
+}
+
+.project-slides::-webkit-scrollbar {
+  display: none;
 }
 
 .project-slides-track {
@@ -177,7 +183,6 @@ nav a {
 
 .project-slides-track img[data-status="active"] {
   filter: none;
-  order: -1;
 }
 
 .carousel-controls {
@@ -424,6 +429,10 @@ figcaption,
     flex-direction: column;
     gap: 1rem;
     margin-bottom: 2rem;
+  }
+
+  .project-slides-track img {
+    width: 100%;
   }
 
   .work-table th:nth-child(4),

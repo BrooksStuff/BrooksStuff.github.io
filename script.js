@@ -4,10 +4,36 @@
   const zone = document.getElementById("trail-zone");
   if (!zone) return;
 
-  const images = zone.getElementsByClassName("trail-img");
+  const pool = [
+    "assets/Glimpse/Plan.jpg",
+    "assets/Glimpse/ViewingStructure.jpg",
+    "assets/Glimpse/Perspective1.jpg",
+    "assets/Glimpse/Perspective2.jpg",
+    "assets/Glimpse/Perspective3.jpg",
+    "assets/Glimpse/SectionA.jpg",
+    "assets/Glimpse/SectionB.jpg",
+    "assets/Glimpse/SectionC.jpg",
+    "assets/Glimpse/ProgramAnalysis.jpg",
+    "assets/Glimpse/CirculationStrategy.jpg",
+    "assets/Glimpse/PullInward.jpg",
+    "assets/Glimpse/KeyViews.jpg",
+    "assets/Glimpse/ProtectGround.jpg",
+    "assets/Glimpse/StornwaterStrategy.jpg",
+  ];
+
+  const images = Array.from({ length: 8 }, () => {
+    const img = document.createElement("img");
+    img.className = "trail-img";
+    img.dataset.status = "inactive";
+    img.alt = "";
+    zone.appendChild(img);
+    return img;
+  });
+
   let globalIndex = 0, last = { x: 0, y: 0 };
 
   function activate(image, x, y) {
+    image.src = pool[Math.floor(Math.random() * pool.length)];
     image.style.left = `${x}px`;
     image.style.top = `${y}px`;
     image.style.zIndex = globalIndex;
@@ -40,6 +66,7 @@
   if (!carousel) return;
 
   const track = carousel.querySelector(".project-slides-track");
+  const container = carousel.querySelector(".project-slides");
   const slides = Array.from(track.querySelectorAll("img"));
   const counter = carousel.querySelector(".carousel-counter");
   const caption = carousel.querySelector(".carousel-caption");
@@ -56,6 +83,9 @@
   function go(n) {
     current = (n + slides.length) % slides.length;
     slides.forEach((img, i) => { img.dataset.status = i === current ? "active" : "inactive"; });
+    const img = slides[current];
+    const offset = container.scrollLeft + img.getBoundingClientRect().left - container.getBoundingClientRect().left;
+    container.scrollTo({ left: offset, behavior: "smooth" });
     if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
     if (caption) caption.textContent = slides[current].dataset.caption || "";
   }
