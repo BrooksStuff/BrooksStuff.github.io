@@ -161,16 +161,23 @@ nav a {
 .project-slides-track {
   display: flex;
   height: 100%;
-  transition: transform 0.4s ease;
+  gap: 1rem;
 }
 
 .project-slides-track img {
   flex-shrink: 0;
-  width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  filter: saturate(0);
+  transition: filter 0.4s ease;
   cursor: zoom-in;
+}
+
+.project-slides-track img[data-status="active"] {
+  filter: none;
+  order: -1;
 }
 
 .carousel-controls {

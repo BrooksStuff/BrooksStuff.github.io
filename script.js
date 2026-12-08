@@ -55,7 +55,7 @@
 
   function go(n) {
     current = (n + slides.length) % slides.length;
-    track.style.transform = `translateX(-${current * 100}%)`;
+    slides.forEach((img, i) => { img.dataset.status = i === current ? "active" : "inactive"; });
     if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
     if (caption) caption.textContent = slides[current].dataset.caption || "";
   }
