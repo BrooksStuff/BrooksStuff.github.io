@@ -274,6 +274,9 @@ dialog img {
   max-width: 40ch;
 }
 
+.work-table th[aria-sort="ascending"]::after  { content: " ↑"; }
+.work-table th[aria-sort="descending"]::after { content: " ↓"; }
+
 .work-table tbody tr:hover td:first-child a {
   background-color: var(--fg);
   color: var(--bg);

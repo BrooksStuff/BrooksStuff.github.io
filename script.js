@@ -17,11 +17,16 @@
 })();
 
 
-// ── homepage carousel: auto-scroll, pause on hover ──
+// ── homepage carousel: sort by year desc, then auto-scroll ──
 
 (function () {
   const track = document.querySelector(".home-carousel-track");
   if (!track) return;
+
+  // sort items by data-year descending before scroll starts
+  Array.from(track.querySelectorAll("a[data-year]"))
+    .sort((a, b) => Number(b.dataset.year) - Number(a.dataset.year))
+    .forEach((el) => track.appendChild(el));
 
   const container = track.closest(".home-carousel");
   let timer;
@@ -111,4 +116,52 @@
 
   go(0);
   startTimer();
+})();
+
+
+// ── work table sort ──
+
+(function () {
+  const table = document.querySelector(".work-table");
+  if (!table) return;
+
+  const tbody = table.querySelector("tbody");
+  const headers = Array.from(table.querySelectorAll("thead th"));
+  let sortCol = 1;   // year by default
+  let sortAsc = false; // descending (newest first)
+
+  function cellVal(row, col) {
+    return row.cells[col].textContent.trim();
+  }
+
+  function applySort(col) {
+    if (sortCol === col) {
+      sortAsc = !sortAsc;
+    } else {
+      sortCol = col;
+      sortAsc = col !== 1; // year defaults desc, others asc
+    }
+
+    Array.from(tbody.querySelectorAll("tr"))
+      .sort((a, b) => {
+        const av = cellVal(a, col), bv = cellVal(b, col);
+        const cmp = col === 1 ? Number(av) - Number(bv) : av.localeCompare(bv);
+        return sortAsc ? cmp : -cmp;
+      })
+      .forEach((row) => tbody.appendChild(row));
+
+    headers.forEach((th, i) => {
+      th.removeAttribute("aria-sort");
+      if (i === sortCol) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
+    });
+  }
+
+  headers.forEach((th, i) => {
+    if (i === 3) return; // summary not sortable
+    th.style.cursor = "pointer";
+    th.style.userSelect = "none";
+    th.addEventListener("click", () => applySort(i));
+  });
+
+  applySort(1); // init: year descending
 })();
