@@ -1,50 +1,35 @@
-// ── filter ──
+// ── cover page image trail ──
 
 (function () {
-  const btns = document.querySelectorAll("[data-filter]");
-  if (!btns.length) return;
+  const zone = document.getElementById("trail-zone");
+  if (!zone) return;
 
-  btns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const type = btn.dataset.filter;
-      btns.forEach((b) => b.setAttribute("aria-pressed", "false"));
-      btn.setAttribute("aria-pressed", "true");
-      document.querySelectorAll(".home-carousel-track a").forEach((item) => {
-        item.style.display = type === "all" || item.dataset.type === type ? "" : "none";
-      });
-    });
-  });
-})();
+  const images = zone.getElementsByClassName("trail-img");
+  let globalIndex = 0, last = { x: 0, y: 0 };
 
-
-// ── homepage carousel: sort by year desc, then auto-scroll ──
-
-(function () {
-  const track = document.querySelector(".home-carousel-track");
-  if (!track) return;
-
-  // sort items by data-year descending before scroll starts
-  Array.from(track.querySelectorAll("a[data-year]"))
-    .sort((a, b) => Number(b.dataset.year) - Number(a.dataset.year))
-    .forEach((el) => track.appendChild(el));
-
-  const container = track.closest(".home-carousel");
-  let timer;
-
-  function step() {
-    const { scrollLeft, scrollWidth, clientWidth } = container;
-    const atEnd = scrollLeft + clientWidth >= scrollWidth - 2;
-    container.scrollTo({ left: atEnd ? 0 : scrollLeft + 1, behavior: atEnd ? "instant" : "smooth" });
+  function activate(image, x, y) {
+    image.style.left = `${x}px`;
+    image.style.top = `${y}px`;
+    image.style.zIndex = globalIndex;
+    image.dataset.status = "active";
+    last = { x, y };
   }
 
-  function start() { timer = setInterval(step, 30); }
-  function stop() { clearInterval(timer); }
+  zone.addEventListener("mousemove", (e) => {
+    const rect = zone.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-  container.addEventListener("mouseenter", stop);
-  container.addEventListener("mouseleave", start);
-  container.addEventListener("touchstart", stop, { passive: true });
+    if (Math.hypot(x - last.x, y - last.y) > zone.clientWidth / 20) {
+      const lead = images[globalIndex % images.length];
+      const tail = images[(globalIndex - 5) % images.length];
 
-  start();
+      activate(lead, x, y);
+      if (tail) tail.dataset.status = "inactive";
+
+      globalIndex++;
+    }
+  });
 })();
 
 

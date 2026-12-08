@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name</title>
+  <title>Joseph Brooks</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="cover-page">
 
   <header>
     <h1><a href="/">Joseph Brooks</a></h1>
@@ -17,34 +17,37 @@
     </nav>
   </header>
 
-  <main>
-    <p class="bio">
-      Joseph Brooks is a designer, researcher, and sound artist based in Baton Rouge, Louisiana. His work investigates approaches to design beyond the visible, incorporating innovative methods of data collection, computation, and drawing. He is a graduating student at the LSU Robert Reich School of Landscape Architecture, where his work has been recognized with the 2025-2026 Design Implementation and Technology Award. His work has been exhibited at the LSU Museum of Art, the LSU Design + Research Symposium, SIGGRAPH, the Digital Landscape Architecture Conference in Dessau, DE, and the New York Botanical Garden.
-    </p>
-  </main>
+  <div class="cover-layout">
+    <main class="cover-left">
+      <p class="bio">
+        Joseph Brooks is a designer, researcher, and sound artist based in Baton Rouge, Louisiana. His work investigates approaches to design beyond the visible, incorporating innovative methods of data collection, computation, and drawing. He is a graduating student at the LSU Robert Reich School of Landscape Architecture, where his work has been recognized with the 2025-2026 Design Implementation and Technology Award. His work has been exhibited at the LSU Museum of Art, the LSU Design + Research Symposium, SIGGRAPH, the Digital Landscape Architecture Conference in Dessau, DE, and the New York Botanical Garden.
+      </p>
+    </main>
 
-  <div class="carousel-filters" role="group" aria-label="Filter work">
-    <button data-filter="all" aria-pressed="true">all</button>
-    <button data-filter="design" aria-pressed="false">design</button>
-    <button data-filter="research" aria-pressed="false">research</button>
+    <div class="cover-right" id="trail-zone">
+      <img class="trail-img" data-index="0" data-status="inactive" src="assets/project-01-cover.jpg" alt="">
+      <img class="trail-img" data-index="1" data-status="inactive" src="assets/project-02-cover.jpg" alt="">
+      <img class="trail-img" data-index="2" data-status="inactive" src="assets/project-03-cover.jpg" alt="">
+      <img class="trail-img" data-index="3" data-status="inactive" src="assets/project-04-cover.jpg" alt="">
+      <img class="trail-img" data-index="4" data-status="inactive" src="assets/project-01-cover.jpg" alt="">
+      <img class="trail-img" data-index="5" data-status="inactive" src="assets/project-02-cover.jpg" alt="">
+      <img class="trail-img" data-index="6" data-status="inactive" src="assets/project-03-cover.jpg" alt="">
+      <img class="trail-img" data-index="7" data-status="inactive" src="assets/project-04-cover.jpg" alt="">
+    </div>
   </div>
 
-  <section id="work" class="home-carousel" aria-label="Projects">
-    <div class="home-carousel-track">
-      <a href="projects/project-01/" data-type="design" data-year="2024">
-        <img src="assets/project-01-cover.jpg" alt="Project 01">
-      </a>
-      <a href="projects/project-02/" data-type="research" data-year="2024">
-        <img src="assets/project-02-cover.jpg" alt="Project 02">
-      </a>
-      <a href="projects/project-03/" data-type="design" data-year="2023">
-        <img src="assets/project-03-cover.jpg" alt="Project 03">
-      </a>
-      <a href="projects/project-04/" data-type="research" data-year="2023">
-        <img src="assets/project-04-cover.jpg" alt="Project 04">
-      </a>
+  <div class="ticker" aria-label="Projects">
+    <div class="ticker-track">
+      <a href="projects/project-01/">Project 01</a>
+      <a href="projects/project-02/">Project 02</a>
+      <a href="projects/project-03/">Project 03</a>
+      <a href="projects/project-04/">Project 04</a>
+      <a href="projects/project-01/" aria-hidden="true" tabindex="-1">Project 01</a>
+      <a href="projects/project-02/" aria-hidden="true" tabindex="-1">Project 02</a>
+      <a href="projects/project-03/" aria-hidden="true" tabindex="-1">Project 03</a>
+      <a href="projects/project-04/" aria-hidden="true" tabindex="-1">Project 04</a>
     </div>
-  </section>
+  </div>
 
   <script src="script.js"></script>
 
