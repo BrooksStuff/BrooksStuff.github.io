@@ -107,7 +107,7 @@ nav a {
 }
 
 .trail-img {
-  width: 40vmin;
+  width: 20vmin;
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -177,12 +177,14 @@ nav a {
   object-fit: contain;
   object-position: left center;
   filter: saturate(0);
-  transition: filter 0.4s ease;
+  opacity: 0.8;
+  transition: filter 0.4s ease, opacity 0.4s ease;
   cursor: zoom-in;
 }
 
 .project-slides-track img[data-status="active"] {
   filter: none;
+  opacity: 1;
 }
 
 .carousel-controls {

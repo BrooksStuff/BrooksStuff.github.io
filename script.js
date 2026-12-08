@@ -81,11 +81,13 @@
   let timer;
 
   function go(n) {
+    const prev = current;
     current = (n + slides.length) % slides.length;
     slides.forEach((img, i) => { img.dataset.status = i === current ? "active" : "inactive"; });
     const img = slides[current];
     const offset = container.scrollLeft + img.getBoundingClientRect().left - container.getBoundingClientRect().left;
-    container.scrollTo({ left: offset, behavior: "smooth" });
+    const wraps = Math.abs(current - prev) > 1;
+    container.scrollTo({ left: offset, behavior: wraps ? "instant" : "smooth" });
     if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
     if (caption) caption.textContent = slides[current].dataset.caption || "";
   }
@@ -121,11 +123,19 @@
         lightboxImg.src = img.src;
         lightboxImg.alt = img.alt;
         lightbox.showModal();
+        paused = true;
+        clearInterval(timer);
+        if (pauseBtn) pauseBtn.textContent = "play";
       });
     });
 
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target === lightboxImg) lightbox.close();
+      if (e.target === lightbox || e.target === lightboxImg) {
+        lightbox.close();
+        paused = false;
+        startTimer();
+        if (pauseBtn) pauseBtn.textContent = "pause";
+      }
     });
   }
 
