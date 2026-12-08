@@ -68,9 +68,12 @@
        Then drop the pointcloud/ folder next to this index.html.
        For large scans (>500 MB), host the tiles externally and change
        the metadata.json path to an absolute URL.
+       Mobile: fill in potree-fallback src= with a static image — touch
+       devices skip the viewer and show it instead.
   -->
   <!--
   <section class="viewer-section">
+    <img id="potree-fallback" src="" alt="Point cloud preview" style="display:none;width:100%;height:70vh;object-fit:cover">
     <div id="potree-render-area"></div>
   </section>
 
@@ -80,14 +83,19 @@
   <script src="https://cdn.jsdelivr.net/gh/potree/potree@1.8/libs/d3/d3.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/potree/potree@1.8/build/potree/potree.js"></script>
   <script>
-    const viewer = new Potree.Viewer(document.getElementById("potree-render-area"));
-    viewer.setEDLEnabled(true);
-    viewer.setBackground("white");
-    viewer.loadGUI = () => {};
-    Potree.loadPointCloud("pointcloud/metadata.json", "scan", e => {
-      viewer.scene.addPointCloud(e.pointcloud);
-      viewer.fitToScreen();
-    });
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      document.getElementById('potree-fallback').style.display = 'block';
+      document.getElementById('potree-render-area').style.display = 'none';
+    } else {
+      const viewer = new Potree.Viewer(document.getElementById("potree-render-area"));
+      viewer.setEDLEnabled(true);
+      viewer.setBackground("white");
+      viewer.loadGUI = () => {};
+      Potree.loadPointCloud("pointcloud/metadata.json", "scan", e => {
+        viewer.scene.addPointCloud(e.pointcloud);
+        viewer.fitToScreen();
+      });
+    }
   </script>
   <figcaption>Caption for point cloud.</figcaption>
   -->
@@ -97,9 +105,12 @@
        Drop model.glb next to this index.html.
        Default view: isometric/axon. Drag to rotate (constrained ±37°), releases spring back.
        Tune the edge threshold (15°): lower = more surface detail, higher = structural edges only.
+       Mobile: fill in model-fallback src= with a static image — touch
+       devices skip the viewer and show it instead.
   -->
   <!--
   <section class="viewer-section">
+    <img id="model-fallback" src="" alt="3D model preview" style="display:none;width:100%;height:70vh;object-fit:cover">
     <div id="model-render-area"></div>
   </section>
 
@@ -112,8 +123,12 @@
   }
   </script>
   <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      document.getElementById('model-fallback').style.display = 'block';
+      document.getElementById('model-render-area').style.display = 'none';
+    } else {
+    const THREE = await import('three');
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 
     const container = document.getElementById('model-render-area');
     container.style.cursor = 'grab';
@@ -228,6 +243,7 @@
       }
       renderer.render(scene, camera);
     })();
+    } // end else
   </script>
   <figcaption>Caption for 3D model.</figcaption>
   -->
