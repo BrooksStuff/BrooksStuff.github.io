@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 01 — Joseph Brooks</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="../../index.html">Joseph Brooks</a></h1>
+    <nav>
+      <a href="../../index.html#work">Work</a>
+      <a href="../../cv.html">CV</a>
+      <a href="mailto:josephbrooks509@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <section class="project-carousel" aria-label="Project images">
+    <div class="project-slides">
+      <div class="project-slides-track">
+        <img src="../../assets/project-01-01.jpg" alt="Project 01, image 1" data-caption="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+        <img src="../../assets/project-01-02.jpg" alt="Project 01, image 2" data-caption="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+        <img src="../../assets/project-01-03.jpg" alt="Project 01, image 3">
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button data-prev aria-label="Previous image">prev</button>
+      <button data-next aria-label="Next image">next</button>
+      <button data-pause aria-label="Pause slideshow">pause</button>
+      <span class="carousel-counter" aria-live="polite"></span>
+    </div>
+    <figcaption class="carousel-caption" aria-live="polite"></figcaption>
+  </section>
+
+  <dialog id="lightbox" aria-label="Enlarged image">
+    <img src="" alt="">
+  </dialog>
+
+  <section class="project-info">
+    <h2>Project 01</h2>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+      quis nostrud exercitation ullamco laboris. Design, 2024.
+    </p>
+  </section>
+
+  <script src="../../script.js"></script>
+</body>
+</html>
