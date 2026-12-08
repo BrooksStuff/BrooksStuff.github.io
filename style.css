@@ -101,13 +101,22 @@ nav a {
   overflow-y: auto;
   position: relative;
   z-index: 1;
+}
+
+.bio {
+  display: inline;
   background: var(--bg);
+  padding: 0.15em 0.5em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  line-height: 2;
 }
 
 #trail-zone {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  z-index: 0;
 }
 
 .trail-img {
@@ -116,7 +125,7 @@ nav a {
   transform: translate(-50%, -50%);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 5s ease;
+  transition: opacity 3s ease;
 }
 
 .trail-img[data-status="active"] {
@@ -183,7 +192,7 @@ nav a {
   object-fit: contain;
   object-position: left center;
   filter: saturate(0);
-  opacity: 0.8;
+  opacity: 0.6;
   transition: filter 0.4s ease, opacity 0.4s ease;
   cursor: zoom-in;
 }
