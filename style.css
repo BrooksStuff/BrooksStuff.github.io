@@ -250,23 +250,19 @@ dialog img {
 
 .work-table th {
   font-weight: 300;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #666;
+  font-size: 0.875rem;
   text-align: left;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--fg);
+  padding-bottom: 0.55rem;
+}
+
+.work-table th + th,
+.work-table td + td {
+  padding-left: 2rem;
 }
 
 .work-table td {
   padding: 0.55rem 0;
   vertical-align: top;
-  border-bottom: 1px solid #e8e8e8;
-}
-
-.work-table td + td {
-  padding-left: 2rem;
 }
 
 .work-table td:nth-child(2),
