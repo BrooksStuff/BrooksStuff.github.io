@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="/">Joseph Brooks</a></h1>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="cv.html">CV</a>
+      <a href="mailto:josephbrooks509@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="bio">
+      Joseph Brooks is a designer and researcher based in Baton Rouge, Louisiana. His work investigates approaches to design beyond the visible, incorporating innovative methods of data collection, computation, and drawing. He is a graduating student at the LSU Robert Reich School of Landscape Architecture, where his work has been recognized with the 2025-2026 Design Implementation and Technology Award. His work has been exhibited at the LSU Museum of Art, the LSU Design + Research Symposium, SIGGRAPH, the Digital Landscape Architecture Conference in Dessau, DE, and the New York Botanical Garden.
+    </p>
+  </main>
+
+  <div class="carousel-filters" role="group" aria-label="Filter work">
+    <button data-filter="all" aria-pressed="true">all</button>
+    <button data-filter="design" aria-pressed="false">design</button>
+    <button data-filter="research" aria-pressed="false">research</button>
+  </div>
+
+  <section id="work" class="home-carousel" aria-label="Projects">
+    <div class="home-carousel-track">
+      <!-- Add a link+image block for each project. -->
+      <!-- Replace href with the project folder path and src with your image. -->
+      <a href="projects/project-one/" data-type="design">
+        <img src="assets/project-one-cover.jpg" alt="Project One">
+      </a>
+      <a href="projects/project-two/" data-type="research">
+        <img src="assets/project-two-cover.jpg" alt="Project Two">
+      </a>
+      <a href="projects/project-three/" data-type="design">
+        <img src="assets/project-three-cover.jpg" alt="Project Three">
+      </a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+
+  <!-- DEV PASSWORD — change the value below to update -->
+  <script>
+    var DEV_PASSWORD = "portfolio";
+
+    (function () {
+      if (sessionStorage.getItem("auth") === "1") return;
+      var gate = document.createElement("div");
+      gate.id = "gate";
+      gate.innerHTML = '<form id="gate-form"><input id="gate-input" type="password" placeholder="password" autocomplete="off" spellcheck="false"></form>';
+      document.body.appendChild(gate);
+      document.getElementById("gate-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (document.getElementById("gate-input").value === DEV_PASSWORD) {
+          sessionStorage.setItem("auth", "1");
+          gate.remove();
+        } else {
+          document.getElementById("gate-input").value = "";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

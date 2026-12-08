@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Title — Your Name</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="../../index.html">Your Name</a></h1>
+    <nav>
+      <a href="../../index.html#work">Work</a>
+      <a href="../../cv.html">CV</a>
+      <a href="mailto:you@example.com">Contact</a>
+    </nav>
+  </header>
+
+  <section class="project-carousel" aria-label="Project images">
+    <div class="project-slides">
+      <div class="project-slides-track">
+        <!-- Add one <img> per slide. data-caption is optional. -->
+        <img src="../../assets/project-cover.jpg" alt="Image description" data-caption="Caption for first image.">
+        <img src="../../assets/project-detail.jpg" alt="Image description" data-caption="Caption for second image.">
+        <img src="../../assets/project-detail-2.jpg" alt="Image description">
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button data-prev aria-label="Previous image">prev</button>
+      <button data-next aria-label="Next image">next</button>
+      <button data-pause aria-label="Pause slideshow">pause</button>
+      <span class="carousel-counter" aria-live="polite"></span>
+    </div>
+    <figcaption class="carousel-caption" aria-live="polite"></figcaption>
+  </section>
+
+  <!-- Lightbox (shared, opened by script.js on image click) -->
+  <dialog id="lightbox" aria-label="Enlarged image">
+    <img src="" alt="">
+  </dialog>
+
+  <section class="project-info">
+    <h2>Project Title</h2>
+    <p>
+      Description of the project — materials, process, context, year.
+      Keep it factual and brief.
+    </p>
+    <!-- CUSTOM MEDIA: paste video or audio embed here when ready -->
+    <!-- Example video with caption:
+    <figure>
+      <video controls src="../../assets/project-video.mp4"></video>
+      <figcaption>Caption for video.</figcaption>
+    </figure>
+    -->
+    <!-- Example audio with caption:
+    <figure>
+      <audio controls src="../../assets/project-audio.mp3"></audio>
+      <figcaption>Caption for audio.</figcaption>
+    </figure>
+    -->
+  </section>
+
+  <!-- POTREE POINT CLOUD VIEWER — opt-in, uncomment when needed
+       Setup: run PotreeConverter on your .las/.laz file first:
+         PotreeConverter input.las -o pointcloud/
+       Then drop the pointcloud/ folder next to this index.html.
+       For large scans (>500 MB), host the tiles externally and change
+       the metadata.json path to an absolute URL.
+  -->
+  <!--
+  <section class="viewer-section">
+    <div id="potree-render-area"></div>
+  </section>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/potree/potree@1.8/build/potree/potree.css">
+  <script src="https://cdn.jsdelivr.net/gh/potree/potree@1.8/libs/jquery/jquery-3.1.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/potree/potree@1.8/libs/tween/tween.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/potree/potree@1.8/libs/d3/d3.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/potree/potree@1.8/build/potree/potree.js"></script>
+  <script>
+    const viewer = new Potree.Viewer(document.getElementById("potree-render-area"));
+    viewer.setEDLEnabled(true);
+    viewer.setBackground("white");
+    viewer.loadGUI = () => {};
+    Potree.loadPointCloud("pointcloud/metadata.json", "scan", e => {
+      viewer.scene.addPointCloud(e.pointcloud);
+      viewer.fitToScreen();
+    });
+  </script>
+  <figcaption>Caption for point cloud.</figcaption>
+  -->
+
+  <!-- 3D WIREFRAME VIEWER — opt-in, uncomment when needed
+       Export your model as GLB from Rhino (File > Export > GLB) or Blender.
+       Drop model.glb next to this index.html.
+       Default view: isometric/axon. Drag to rotate (constrained ±37°), releases spring back.
+       Tune the edge threshold (15°): lower = more surface detail, higher = structural edges only.
+  -->
+  <!--
+  <section class="viewer-section">
+    <div id="model-render-area"></div>
+  </section>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const container = document.getElementById('model-render-area');
+    container.style.cursor = 'grab';
+
+    // orthographic camera — frustum set after model loads
+    let frustumSize = 10;
+    const camera = new THREE.OrthographicCamera(-5, 5, 5, -5, -1000, 1000);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(devicePixelRatio);
+    renderer.setClearColor(0xffffff);
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const modelGroup = new THREE.Group();
+    scene.add(modelGroup);
+
+    // spring constants — tune here:
+    //   K: stiffness (higher = snappier return)
+    //   D: damping   (lower = more overshoot; D < 2*sqrt(K) = underdamped)
+    const K = 180, D = 10, DT = 1 / 60;
+
+    let dragging = false, snapping = false;
+    let dragStart = { x: 0, y: 0 };
+    let rot = { x: 0, y: 0 };   // current rotation delta from rest
+    let vel = { x: 0, y: 0 };   // angular velocity for spring integration
+    let prev = { x: 0, y: 0 };  // last rot, used to seed vel on release
+    const MAX = 0.65; // ~37°
+
+    function onDown(x, y) {
+      dragging = true; snapping = false;
+      vel.x = vel.y = 0;
+      dragStart.x = x; dragStart.y = y;
+      container.style.cursor = 'grabbing';
+    }
+    function onMove(x, y) {
+      if (!dragging) return;
+      prev.x = rot.x; prev.y = rot.y;
+      const dx = (x - dragStart.x) / container.clientWidth;
+      const dy = (y - dragStart.y) / container.clientHeight;
+      rot.y = Math.max(-MAX, Math.min(MAX, dx * Math.PI * 1.5));
+      rot.x = Math.max(-MAX, Math.min(MAX, dy * Math.PI * 1.5));
+      // track drag velocity so release feels continuous, not abrupt
+      vel.x = (rot.x - prev.x) / DT;
+      vel.y = (rot.y - prev.y) / DT;
+      modelGroup.rotation.y = rot.y;
+      modelGroup.rotation.x = rot.x;
+    }
+    function onUp() {
+      dragging = false; snapping = true;
+      container.style.cursor = 'grab';
+    }
+
+    container.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+    container.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+    container.addEventListener('mouseup', onUp);
+    container.addEventListener('mouseleave', onUp);
+    container.addEventListener('touchstart', e => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    container.addEventListener('touchmove', e => { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    container.addEventListener('touchend', onUp);
+
+    function resize() {
+      const w = container.clientWidth, h = container.clientHeight, a = w / h;
+      renderer.setSize(w, h);
+      camera.left   = -frustumSize * a / 2;
+      camera.right  =  frustumSize * a / 2;
+      camera.top    =  frustumSize / 2;
+      camera.bottom = -frustumSize / 2;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    new ResizeObserver(resize).observe(container);
+
+    new GLTFLoader().load('model.glb', gltf => {
+      const mat = new THREE.LineBasicMaterial({ color: 0x000000 });
+      gltf.scene.traverse(obj => {
+        if (!obj.isMesh) return;
+        modelGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(obj.geometry, 15), mat));
+      });
+
+      // center model at origin
+      const box = new THREE.Box3().setFromObject(modelGroup);
+      const center = box.getCenter(new THREE.Vector3());
+      const size   = box.getSize(new THREE.Vector3());
+      modelGroup.position.sub(center);
+
+      // fit frustum, position camera at isometric angle (1, 0.7, 1)
+      frustumSize = Math.max(size.x, size.y, size.z) * 1.4;
+      camera.position.copy(
+        new THREE.Vector3(1, 0.7, 1).normalize().multiplyScalar(frustumSize * 2)
+      );
+      camera.lookAt(0, 0, 0);
+      resize();
+    });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      if (snapping && !dragging) {
+        // semi-implicit Euler spring: F = -K*x - D*v
+        vel.x += (-K * rot.x - D * vel.x) * DT;
+        vel.y += (-K * rot.y - D * vel.y) * DT;
+        rot.x += vel.x * DT;
+        rot.y += vel.y * DT;
+        modelGroup.rotation.x = rot.x;
+        modelGroup.rotation.y = rot.y;
+        if (Math.abs(rot.x) < 0.0001 && Math.abs(rot.y) < 0.0001
+         && Math.abs(vel.x) < 0.001  && Math.abs(vel.y) < 0.001) {
+          rot.x = rot.y = vel.x = vel.y = 0;
+          modelGroup.rotation.set(0, 0, 0);
+          snapping = false;
+        }
+      }
+      renderer.render(scene, camera);
+    })();
+  </script>
+  <figcaption>Caption for 3D model.</figcaption>
+  -->
+
+  <script src="../../script.js"></script>
+</body>
+</html>
