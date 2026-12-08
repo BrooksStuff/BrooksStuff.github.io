@@ -240,6 +240,51 @@ dialog img {
   color: #333;
 }
 
+/* ── work table ── */
+
+.work-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.work-table th {
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666;
+  text-align: left;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--fg);
+}
+
+.work-table td {
+  padding: 0.55rem 0;
+  vertical-align: top;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.work-table td + td {
+  padding-left: 2rem;
+}
+
+.work-table td:nth-child(2),
+.work-table td:nth-child(3) {
+  color: #666;
+  white-space: nowrap;
+}
+
+.work-table td:nth-child(4) {
+  color: #444;
+  max-width: 40ch;
+}
+
+.work-table tbody tr:hover td:first-child a {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
 /* ── captions ── */
 
 figcaption,
