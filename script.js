@@ -116,10 +116,46 @@
     if (e.key === "ArrowRight") { go(current + 1); startTimer(); }
   });
 
-  // lightbox
+  // lightbox with pan + zoom
   if (lightbox && lightboxImg) {
+    let scale = 1, panX = 0, panY = 0;
+    let dragging = false, didDrag = false;
+    let dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
+    let lastTouchDist = 0;
+
+    function applyTransform() {
+      lightboxImg.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+    }
+
+    function resetTransform() {
+      scale = 1; panX = 0; panY = 0;
+      lightboxImg.style.transform = "";
+    }
+
+    function zoomAt(cx, cy, factor) {
+      const newScale = Math.max(1, Math.min(5, scale * factor));
+      if (newScale === scale) return;
+      const rect = lightboxImg.getBoundingClientRect();
+      const natCx = (rect.left + rect.width / 2) - panX;
+      const natCy = (rect.top + rect.height / 2) - panY;
+      const sx = cx - natCx, sy = cy - natCy;
+      panX = sx - (sx - panX) * newScale / scale;
+      panY = sy - (sy - panY) * newScale / scale;
+      scale = newScale;
+      applyTransform();
+    }
+
+    function closeLightbox() {
+      lightbox.close();
+      resetTransform();
+      paused = false;
+      startTimer();
+      if (pauseBtn) pauseBtn.textContent = "pause";
+    }
+
     slides.forEach((img) => {
       img.addEventListener("click", () => {
+        resetTransform();
         lightboxImg.src = img.src;
         lightboxImg.alt = img.alt;
         lightbox.showModal();
@@ -129,13 +165,67 @@
       });
     });
 
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target === lightboxImg) {
-        lightbox.close();
-        paused = false;
-        startTimer();
-        if (pauseBtn) pauseBtn.textContent = "pause";
+    // wheel zoom toward cursor
+    lightbox.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, { passive: false });
+
+    // mouse pan
+    lightboxImg.addEventListener("mousedown", (e) => {
+      dragging = true; didDrag = false;
+      dragStartX = e.clientX; dragStartY = e.clientY;
+      panStartX = panX; panStartY = panY;
+      lightboxImg.style.cursor = "grabbing";
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) didDrag = true;
+      panX = panStartX + dx; panY = panStartY + dy;
+      applyTransform();
+    });
+    window.addEventListener("mouseup", () => {
+      if (!dragging) return;
+      dragging = false;
+      lightboxImg.style.cursor = "grab";
+    });
+
+    // touch: pinch zoom + single-finger pan
+    lightbox.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        lastTouchDist = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
+      } else {
+        dragStartX = e.touches[0].clientX; dragStartY = e.touches[0].clientY;
+        panStartX = panX; panStartY = panY; didDrag = false;
       }
+    }, { passive: true });
+    lightbox.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      if (e.touches.length === 2) {
+        const dist = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
+        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        zoomAt(midX, midY, dist / lastTouchDist);
+        lastTouchDist = dist;
+      } else {
+        const dx = e.touches[0].clientX - dragStartX, dy = e.touches[0].clientY - dragStartY;
+        didDrag = true; panX = panStartX + dx; panY = panStartY + dy;
+        applyTransform();
+      }
+    }, { passive: false });
+    lightbox.addEventListener("touchend", () => {
+      if (scale < 1.05) { scale = 1; panX = 0; panY = 0; applyTransform(); }
+    });
+
+    // close: backdrop click always, image click only when not zoomed/dragged
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightboxImg.addEventListener("click", () => {
+      if (didDrag) { didDrag = false; return; }
+      if (scale <= 1) closeLightbox();
     });
   }
 

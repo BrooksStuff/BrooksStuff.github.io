@@ -243,6 +243,7 @@ dialog {
   max-height: 95vh;
   padding: 0;
   margin: auto;
+  overflow: visible;
 }
 
 dialog::backdrop {
@@ -254,7 +255,9 @@ dialog img {
   max-width: 90vw;
   max-height: 90vh;
   object-fit: contain;
-  cursor: zoom-out;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
 }
 
 /* ── project info ── */
