@@ -59,6 +59,51 @@
 })();
 
 
+// ── ticker ──
+
+(function () {
+  const wrap = document.querySelector(".ticker-wrap");
+  if (!wrap) return;
+
+  const track = wrap.querySelector(".ticker-track");
+  const filterBtns = wrap.querySelectorAll(".ticker-filters button");
+  const originals = Array.from(track.querySelectorAll("a[data-type]"));
+
+  function build(filter) {
+    const items = filter === "all" ? originals : originals.filter(a => a.dataset.type === filter);
+    if (!items.length) return;
+
+    track.style.animation = "none";
+    track.innerHTML = "";
+    items.forEach(a => track.appendChild(a.cloneNode(true)));
+    void track.offsetWidth; // flush layout to measure
+
+    const setW = track.scrollWidth;
+    const copies = Math.max(2, Math.ceil(window.innerWidth * 2 / setW));
+    const totalCopies = copies % 2 === 0 ? copies : copies + 1;
+
+    track.innerHTML = "";
+    for (let i = 0; i < totalCopies; i++) {
+      items.forEach(a => track.appendChild(a.cloneNode(true)));
+    }
+
+    void track.offsetWidth;
+    const duration = (setW * totalCopies / 2) / 80;
+    track.style.animation = `ticker-scroll ${duration}s linear infinite`;
+  }
+
+  build("all");
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      build(btn.dataset.type);
+    });
+  });
+})();
+
+
 // ── project carousel ──
 
 (function () {
@@ -118,6 +163,10 @@
 
   // lightbox with pan + zoom
   if (lightbox && lightboxImg) {
+    const lightboxBg = document.createElement("div");
+    lightboxBg.id = "lightbox-bg";
+    lightbox.insertBefore(lightboxBg, lightboxImg);
+
     let scale = 1, panX = 0, panY = 0;
     let dragging = false, didDrag = false;
     let dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
@@ -125,11 +174,15 @@
 
     function applyTransform() {
       lightboxImg.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+      lightboxBg.style.backgroundPosition = `calc(50% + ${panX * 0.15}px) calc(50% + ${panY * 0.15}px)`;
+      lightboxBg.style.backgroundSize = `${20 * scale}px ${20 * scale}px`;
     }
 
     function resetTransform() {
       scale = 1; panX = 0; panY = 0;
       lightboxImg.style.transform = "";
+      lightboxBg.style.backgroundPosition = "";
+      lightboxBg.style.backgroundSize = "";
     }
 
     function zoomAt(cx, cy, factor) {

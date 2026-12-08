@@ -27,16 +27,19 @@
     <div id="trail-zone"></div>
   </div>
 
-  <div class="ticker" aria-label="Projects">
-    <div class="ticker-track">
-      <a href="projects/project-01/">Project 01</a>
-      <a href="projects/project-02/">Project 02</a>
-      <a href="projects/project-03/">Project 03</a>
-      <a href="projects/project-04/">Project 04</a>
-      <a href="projects/project-01/" aria-hidden="true" tabindex="-1">Project 01</a>
-      <a href="projects/project-02/" aria-hidden="true" tabindex="-1">Project 02</a>
-      <a href="projects/project-03/" aria-hidden="true" tabindex="-1">Project 03</a>
-      <a href="projects/project-04/" aria-hidden="true" tabindex="-1">Project 04</a>
+  <div class="ticker-wrap">
+    <div class="ticker-filters" role="group" aria-label="Filter projects">
+      <button data-type="all" aria-pressed="true">all</button>
+      <button data-type="design" aria-pressed="false">design</button>
+      <button data-type="research" aria-pressed="false">research</button>
+    </div>
+    <div class="ticker" aria-label="Projects">
+      <div class="ticker-track">
+        <a href="projects/project-01/" data-type="design">Project 01</a>
+        <a href="projects/project-02/" data-type="research">Project 02</a>
+        <a href="projects/project-03/" data-type="design">Project 03</a>
+        <a href="projects/project-04/" data-type="research">Project 04</a>
+      </div>
     </div>
   </div>
 
