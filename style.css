@@ -267,12 +267,10 @@ dialog img {
 
 .work-table td:nth-child(2),
 .work-table td:nth-child(3) {
-  color: #666;
   white-space: nowrap;
 }
 
 .work-table td:nth-child(4) {
-  color: #444;
   max-width: 40ch;
 }
 
