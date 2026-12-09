@@ -135,7 +135,7 @@
     const wraps = Math.abs(current - prev) > 1;
     container.scrollTo({ left: offset, behavior: wraps ? "instant" : "smooth" });
     if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
-    if (caption) caption.textContent = slides[current].dataset.caption || "";
+    if (caption) caption.textContent = slides[current].dataset.caption || slides[current].alt || "";
   }
 
   function advance() { go(current + 1); }
