@@ -3,6 +3,7 @@
 (function () {
   const zone = document.getElementById("trail-zone");
   if (!zone) return;
+  if (window.matchMedia("(pointer: coarse)").matches) return;
 
   const pool = [
     "assets/Glimpse/Plan.jpg",

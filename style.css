@@ -490,6 +490,19 @@ figcaption,
     margin-bottom: 2rem;
   }
 
+  .cover-page header {
+    padding: 1.25rem;
+  }
+
+  .cover-left {
+    width: 100%;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  #trail-zone {
+    display: none;
+  }
+
   .project-slides-track img {
     width: 100%;
   }
