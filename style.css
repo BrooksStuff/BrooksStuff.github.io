@@ -135,6 +135,7 @@ nav a {
 .ticker-wrap {
   flex-shrink: 0;
   position: relative;
+  z-index: 2;
 }
 
 .ticker-filters {
